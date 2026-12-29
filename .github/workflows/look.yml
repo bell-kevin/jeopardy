@@ -1,0 +1,24 @@
+# TEMPORARY: runs the tests for separate phones. Never merged.
+name: Look
+on:
+  push:
+    branches: [pictures-check]
+permissions:
+  contents: write
+jobs:
+  look:
+    if: "!contains(github.event.head_commit.message, '[pictures]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.63.0
+      - run: |
+          mkdir -p look/out
+          CODE=H9HBU timeout 215 node look/guests.mjs 2>&1 | tee look/out/log-guests.txt || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f look/out && git commit -qm "[pictures] results" && git push origin HEAD:pictures-check
