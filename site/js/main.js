@@ -64,7 +64,7 @@ function show() {
   if (cleanup) cleanup();
   cleanup = view.cleanup || null;
   root.replaceChildren(view.node);
-  document.title = view.title === NAME ? `${NAME}: a Book of Mormon question game` : `${view.title} | ${NAME}`;
+  document.title = view.title === NAME ? `${NAME}: a Book of Mormon and Church history game` : `${view.title} | ${NAME}`;
   scrollTo(0, 0);
   const target = view.focus || (view.focusSelector && root.querySelector(view.focusSelector)) || (shownOnce && root.querySelector('h1'));
   if (target) target.focus({ preventScroll: true });

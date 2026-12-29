@@ -2,7 +2,7 @@
   "name": "search-diligently",
   "version": "2.0.0",
   "private": true,
-  "description": "A Book of Mormon question game for one player, a family or a class",
+  "description": "A question game on the Book of Mormon and Church history for one player, a family or a class",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "engines": { "node": ">=22" },

@@ -1,7 +1,7 @@
 {
   "name": "Search Diligently",
   "short_name": "Search",
-  "description": "A Book of Mormon question game for one player, a family or a class",
+  "description": "A question game on the Book of Mormon and Church history for one player, a family or a class",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

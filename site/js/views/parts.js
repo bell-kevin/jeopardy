@@ -77,7 +77,7 @@ export function choiceList({ choices, onPick, answer = null, picked = null }) {
   }));
 }
 
-/** The list at the end of a game: verses worth reading. */
+/** The list at the end of a game: each answer, with where to read about it. */
 export function verseList(questions) {
   return h('ul.verses', questions.map((question) => h('li',
     h('p.verses-q', question.passage ? `“${question.passage.replace('____', '…')}”` : question.q),

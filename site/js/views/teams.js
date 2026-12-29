@@ -112,8 +112,8 @@ function teamsEnd({ game, act, go }) {
       h('div.end-first', h('ol.standings', places.map((team) => h('li', { 'data-team': team.color }, h('span.place', String(team.place)), h('span.standing-name', team.name), h('span.standing-points', String(team.score))))),
       h('div.actions', h('button.primary.big', { type: 'button', onclick: act.again }, 'Play again'), h('button.secondary.big', { type: 'button', onclick: () => go('teams-setup') }, 'Change the teams'))),
       h('div.end-verses',
-        missed.length > 0 && h('section', h('h2', 'Verses to read together'), verseList(missed)),
-        known.length > 0 && h('details.known', { open: missed.length === 0 }, h('summary', 'Verses you knew'), verseList(known))))),
+        missed.length > 0 && h('section', h('h2', 'Read about these together'), verseList(missed)),
+        known.length > 0 && h('details.known', { open: missed.length === 0 }, h('summary', 'The ones you knew'), verseList(known))))),
   };
 }
 
