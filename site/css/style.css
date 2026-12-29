@@ -310,7 +310,7 @@ button:disabled { cursor: default; }
 .lobby-side { margin-top: 2rem; }
 .invite { display: grid; gap: 1.1rem; justify-items: center; text-align: center; }
 .qr { width: min(100%, 15rem); border-radius: .3rem; background: #fff; fill: #101510; }
-.address { overflow-wrap: anywhere; }
+.address span { display: inline-block; }
 .code { font: 400 clamp(3rem, 16vw, 4.6rem)/1.1 var(--display); letter-spacing: .1em; margin-right: -.1em; }
 .invite-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 .invite-actions .on-plate { flex: 1 1 8rem; padding-inline: .7rem; }

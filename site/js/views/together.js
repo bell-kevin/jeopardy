@@ -46,6 +46,9 @@ function qrCode(text) {
   return svg;
 }
 
+/** The address to type. It may break only after a slash, so that nobody takes a hyphen in it for a line break. */
+const address = () => `${location.host}${location.pathname}`.replace(/\/$/, '').split('/').flatMap((part, index) => [index > 0 && ['/', h('wbr')], h('span', part)]);
+
 function invitation(code) {
   const link = joinLink(code, location.href);
   const said = h('p.reply', { role: 'status' });
@@ -61,7 +64,7 @@ function invitation(code) {
     h('div.invite',
       qrCode(link),
       h('div.invite-text',
-        h('p', 'Point a phone’s camera here, or open ', h('strong.address', `${location.host}${location.pathname}`.replace(/\/$/, '')), ' and type'),
+        h('p', 'Point a phone’s camera here, or open ', h('strong.address', address()), ' and type'),
         h('p.code', { 'aria-label': [...code].join(' ') }, code))),
     h('div.invite-actions',
       navigator.share && h('button.on-plate', { type: 'button', onclick: () => navigator.share({ title: 'Search Diligently', text: `Join my game with the code ${code}.`, url: link }).catch(() => {}) }, icon('share'), 'Share the link'),
