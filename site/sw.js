@@ -38,9 +38,16 @@ const FILES = [
   'questions/heartland.js',
 ];
 
+/** Asks for this version's copy by name, so that a server that is still updating can't hand over an old one. */
+async function save(cache, file) {
+  const response = await fetch(`${file}?v=${VERSION}`, { cache: 'reload' });
+  if (!response.ok) throw new Error(`${file}: ${response.status}`);
+  await cache.put(file, new Response(await response.blob(), { headers: { 'Content-Type': response.headers.get('Content-Type') } }));
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE)
-    .then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' }))))
+    .then((cache) => Promise.all(FILES.map((file) => save(cache, file))))
     .then(() => self.skipWaiting()));
 });
 
