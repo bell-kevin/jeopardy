@@ -9,6 +9,10 @@ import { soloView } from './views/solo.js';
 import { scoreDialog, teamsView } from './views/teams.js';
 import { browseView } from './views/browse.js';
 import { aboutView } from './views/about.js';
+import { hostSetup, joinView, linkedCode, phonesView } from './views/phones.js';
+import { togetherView } from './views/together.js';
+import { readCode } from './online/messages.js';
+import { forget, waitingGame } from './online/together.js';
 import { NAME } from './views/parts.js';
 
 const root = document.getElementById('app');
@@ -20,7 +24,9 @@ const context = (game) => ({ pool: poolOf(game.settings), seen: store.get('seen'
 
 /* ---------- Moving between screens ---------- */
 
-function go(place) {
+/** With `instead`, the screen before this one is left out of the browser's history. */
+function go(place, { instead = false } = {}) {
+  if (instead) { history.replaceState(null, '', `#/${place}`); show(); return; }
   if (location.hash.slice(2) === place || (place === 'home' && !location.hash.slice(2))) show();
   else location.hash = place === 'home' ? '#/' : `#/${place}`;
 }
@@ -31,6 +37,10 @@ const SCREENS = {
   'teams-setup': () => teamsSetup({ go, startTeamGame }),
   questions: () => browseView({ go }),
   about: () => aboutView({ go }),
+  phones: () => phonesView({ go }),
+  host: () => hostSetup({ go }),
+  join: (typed) => { const code = readCode(typed || ''); return code && joinView({ go, code }); },
+  together: () => togetherView({ go, setTitle }),
   solo: () => {
     const game = store.get('solo') || soloDone;
     return game ? soloView({ game, act: soloActions, go }) : null;
@@ -47,16 +57,19 @@ const SCREENS = {
   },
 };
 
+const setTitle = (title) => { document.title = title === NAME ? `${NAME}: a Book of Mormon and Church history game` : `${title} | ${NAME}`; };
+
 function show() {
-  const place = location.hash.slice(2) || 'home';
+  const [place, detail] = (location.hash.slice(2) || 'home').split('/');
   let view;
   try {
-    view = (SCREENS[place] || SCREENS.home)();
+    view = (SCREENS[place] || SCREENS.home)(detail);
   } catch (error) {
     // A saved game from an older version can be unreadable. Drop it rather than get stuck on it.
     console.error(error);
     store.set('solo', null);
     store.set('teams', null);
+    if (place === 'together') forget();
     view = null;
   }
   if (view === undefined) return;
@@ -64,7 +77,7 @@ function show() {
   if (cleanup) cleanup();
   cleanup = view.cleanup || null;
   root.replaceChildren(view.node);
-  document.title = view.title === NAME ? `${NAME}: a Book of Mormon and Church history game` : `${view.title} | ${NAME}`;
+  setTitle(view.title);
   scrollTo(0, 0);
   const target = view.focus || (view.focusSelector && root.querySelector(view.focusSelector)) || (shownOnce && root.querySelector('h1'));
   if (target) target.focus({ preventScroll: true });
@@ -163,6 +176,10 @@ addEventListener('keydown', (event) => {
 });
 
 addEventListener('hashchange', show);
+
+// Someone opened a link to a game on separate phones. If this phone is in that game already, it goes straight back.
+const linked = linkedCode();
+if (linked && !location.hash.startsWith('#/join/')) history.replaceState(null, '', waitingGame()?.code === linked ? '#/together' : `#/join/${linked}`);
 show();
 
 if ('serviceWorker' in navigator && isSecureContext) {

@@ -54,6 +54,12 @@
 [data-team='3'] { --team: #8250b4; }
 [data-team='4'] { --team: #a9601a; }
 [data-team='5'] { --team: #1b7f7b; }
+[data-team='6'] { --team: #b23a7c; }
+[data-team='7'] { --team: #5f6f1c; }
+[data-team='8'] { --team: #4b58b9; }
+[data-team='9'] { --team: #8a4b32; }
+[data-team='10'] { --team: #4a6878; }
+[data-team='11'] { --team: #9a3f55; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: clamp(100%, .45rem + .62vw, 150%); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -159,7 +165,8 @@ button:disabled { cursor: default; }
 .wordmark { font-size: clamp(2.9rem, 14vw, 5.4rem); line-height: .98; letter-spacing: -.01em; }
 .lead { margin-top: 1rem; font-size: 1.2rem; line-height: 1.45; max-width: 34rem; text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
-.hero-actions button { flex: 1 1 12rem; }
+.hero-actions button { flex: 1 1 13rem; }
+.hero-actions small { display: block; margin-top: .15rem; font-size: .95rem; font-weight: 400; }
 .saved-list { display: grid; gap: .5rem; margin-top: 1.1rem; }
 .saved { display: grid; gap: .1rem; padding: .7rem 1rem; text-align: left; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--raised); }
 .saved span { color: var(--soft); }
@@ -177,7 +184,7 @@ button:disabled { cursor: default; }
 .screen.wide { width: min(100%, 80rem); }
 .top { display: flex; align-items: center; gap: .5rem; min-height: 3.2rem; margin-inline: -.7rem; }
 .top-middle { flex: 1; display: flex; justify-content: center; min-width: 0; }
-.top-actions { min-width: 2.9rem; display: flex; justify-content: flex-end; }
+.top-actions { min-width: 2.9rem; margin-left: auto; display: flex; justify-content: flex-end; }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
 .actions .primary { flex: 5 1 14rem; }
 .actions .secondary { flex: 4 1 10rem; }
@@ -279,6 +286,75 @@ button:disabled { cursor: default; }
 .dialog-points { font-size: 2rem; font-variant-numeric: tabular-nums; }
 .score-dialog .primary { width: 100%; }
 
+/* ---------- Playing on separate phones ---------- */
+
+.phones { display: grid; gap: 1.6rem; padding-top: .6rem; }
+.phones section { padding: 1.2rem 1.25rem 1.35rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--raised); }
+.phones section p { margin-top: .3rem; color: var(--soft); }
+.phones section .primary { width: 100%; margin-top: 1rem; }
+.phones .problem { color: var(--ink); }
+.join-code { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem; margin-top: .6rem; }
+.setup .join-code { padding-top: 0; }
+.join-code .field { flex: 1 1 9rem; min-width: 0; }
+.join-code .big { flex: 1 1 7rem; width: auto; }
+.field .code-input { min-height: 3.4rem; background: var(--ground); font: 400 1.7rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+.code-word { font-family: var(--display); letter-spacing: .08em; white-space: nowrap; }
+.own-seat { display: grid; gap: 1.6rem; }
+.setup .field input:not(.code-input) { min-height: 3.2rem; font-size: 1.15rem; }
+.connection-check p { margin-bottom: .6rem; }
+
+.banner { margin: .3rem 0 .6rem; padding: .7rem 1rem; border-radius: var(--radius); background: var(--raised); border: 1.5px solid var(--plate-3); font-weight: 600; }
+.waiting { min-height: 1.5em; margin-top: 1rem; color: var(--soft); font-weight: 600; }
+.lobby, .lobby-guest, .connecting, .after { padding-top: .6rem; }
+.lobby-guest .secondary, .lobby-guest .lead + div { margin-top: 1.6rem; }
+.lobby-side { margin-top: 2rem; }
+.invite { display: grid; gap: 1.1rem; justify-items: center; text-align: center; }
+.qr { width: min(100%, 15rem); border-radius: .3rem; background: #fff; fill: #101510; }
+.address { overflow-wrap: anywhere; }
+.code { font: 400 clamp(3rem, 16vw, 4.6rem)/1.1 var(--display); letter-spacing: .1em; margin-right: -.1em; }
+.invite-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.invite-actions .on-plate { flex: 1 1 8rem; padding-inline: .7rem; }
+.invite-actions + .reply:empty { min-height: 0; margin: 0; }
+
+.people { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.people li { display: flex; align-items: center; min-height: 2.6rem; padding: .2rem .9rem; border-radius: 2rem; background: var(--team); color: #fff; font-weight: 600; }
+.people li:has(button) { padding-right: .2rem; }
+.people [data-away] { background: none; box-shadow: inset 0 0 0 2px var(--team); color: var(--ink); }
+.people .icon-only { width: 2.4rem; min-height: 2.4rem; color: inherit; border-radius: 50%; }
+.people .icon-only:hover { background: rgb(0 0 0 / 22%); }
+.you { font-weight: 400; }
+
+.round-scores { display: grid; gap: .4rem; margin-top: 1.1rem; }
+.round-scores li { display: flex; align-items: center; gap: .8rem; min-height: 2.8rem; padding: .3rem .9rem; border: 1.5px solid var(--line); border-left: .5rem solid var(--team); border-radius: var(--radius); background: var(--raised); font-size: 1.1rem; }
+.round-scores [data-me] { border-color: var(--team); font-weight: 700; }
+.standing-plus { color: var(--soft); font-variant-numeric: tabular-nums; }
+.round-scores .standing-points { min-width: 2.2em; text-align: right; }
+.after section { margin-top: 2.2rem; }
+.plate .had { padding-top: .7rem; border-top: 1px solid var(--plate-line); margin-top: 1rem; }
+.actions:empty { display: none; }
+
+.had { display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; margin-top: .5rem; }
+.had li { display: flex; align-items: baseline; gap: .4rem; font-weight: 600; }
+.had .icon { width: 1em; height: 1em; stroke-width: 3; align-self: center; }
+.had [data-right='no'] { font-weight: 400; }
+.had [data-away] { opacity: .75; }
+.dot { flex: none; align-self: center; width: .8em; height: .8em; border: .16em solid currentcolor; border-radius: 50%; }
+
+.board { flex: 1; display: flex; flex-direction: column; }
+.board-head { display: flex; align-items: center; gap: 1rem; }
+.board-body { flex: 1; display: grid; gap: 1.4rem; align-content: center; }
+.boards { display: grid; gap: 1.4rem 2.2rem; }
+.board-foot { position: sticky; bottom: 0; background: var(--ground); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; min-height: 4.4rem; }
+.board-foot .actions, .board-foot .waiting { margin-top: .8rem; }
+
+.sure, .players-dialog { width: min(92vw, 32rem); max-height: 92dvh; padding: 1.5rem; border: 0; border-radius: var(--radius); background: var(--ground); color: var(--ink); }
+.sure::backdrop, .players-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.sure p { margin-top: .6rem; }
+.players-dialog h2 + .plate { margin-bottom: 1.6rem; }
+.players-dialog .primary { width: 100%; margin-top: 1.4rem; }
+.players-dialog .qr { width: min(100%, 11rem); }
+.players-dialog .plate-face { padding-inline-end: 1.4rem; }
+
 /* ---------- The end, the list and the about page ---------- */
 
 .end { padding-top: 1rem; }
@@ -287,7 +363,7 @@ button:disabled { cursor: default; }
 .level-now { margin-top: .6rem; }
 .end section, .known { margin-top: 2.4rem; }
 .verses { display: grid; gap: 1.1rem; margin-top: 1rem; }
-.verses li { padding-left: 1rem; border-left: .2rem solid var(--plate-3); }
+.verses > li { padding-left: 1rem; border-left: .2rem solid var(--plate-3); }
 .verses + .hint { margin-top: 1.2rem; }
 .verses-q { color: var(--soft); }
 .verses-a { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin-top: .15rem; font-size: 1.12rem; }
@@ -352,6 +428,29 @@ button:disabled { cursor: default; }
   .reveal .who-had { margin-top: 1rem; }
   .reveal .choices { grid-template-columns: 1fr 1fr; }
   .ask { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .phones { grid-template-columns: 1fr 1fr; }
+  .phones > :not(section) { grid-column: 1 / -1; }
+  .phones section { display: flex; flex-direction: column; }
+  .phones section .primary, .phones section .join-code { margin-top: auto; padding-top: 1rem; }
+  .wide .lobby { flex: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3.5rem; align-content: center; align-items: start; }
+  .wide .lobby h1 { font-size: 2.6rem; }
+  .wide .lobby-side { margin-top: .6rem; }
+  .wide .invite { grid-template-columns: minmax(12rem, 1fr) 1.2fr; align-items: center; text-align: left; justify-items: start; gap: 2.2rem; }
+  .wide .qr { width: 100%; }
+  .wide .invite-text { font-size: 1.25rem; }
+  .wide .code { font-size: clamp(3.6rem, 6vw, 6rem); }
+  .board-head h1 { font-size: 2.4rem; }
+  .boards:not([data-count='1']) { grid-template-columns: 1fr 1fr; align-items: start; }
+  .boards:not([data-count='1']) .plate-face { padding: 1.4rem 1.6rem 1.4rem 2.8rem; }
+  .boards:not([data-count='1']) .question:not(.small), .boards:not([data-count='1']) .passage { font-size: clamp(1.45rem, 2.1vw, 2.2rem); }
+  .boards:not([data-count='1']) .answer-text { font-size: clamp(1.7rem, 2.3vw, 2.4rem); }
+  .boards[data-count='3'], .boards[data-count='4'], .boards[data-count='5'] { grid-template-columns: repeat(3, 1fr); gap: 1.2rem 1.6rem; }
+  .board[data-over] .quote { font-size: 1.1rem; }
+  /* The scores stand beside one or two answers, and run along the bottom under more. */
+  .board[data-over] .board-body:has([data-count='1'], [data-count='2']) { grid-template-columns: minmax(0, 2.6fr) minmax(15rem, 1fr); align-items: start; }
+  .board-body:not(:has([data-count='1'], [data-count='2'])) .round-scores { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin-top: 0; }
+  .boards:is([data-count='3'], [data-count='4'], [data-count='5']) .note:not(.theory), .boards:is([data-count='4'], [data-count='5']) .quote { display: none; }
+  .board .round-scores { margin-top: 1rem; }
   .team-end { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0 3.5rem; align-items: start; }
   .team-end .score { grid-column: 1 / -1; }
   .end-verses > :first-child { margin-top: 1.2rem; }
@@ -380,6 +479,9 @@ button:disabled { cursor: default; }
   .wide .topic-card { font-size: 1.35rem; }
   .wide .topic-card strong { font-size: 2.5rem; }
   .wide .quote { font-size: 1.45rem; }
+  .wide .round-scores li, .wide .had { font-size: 1.3rem; }
+  .wide .waiting { font-size: 1.25rem; }
+  .boards:is([data-count='3'], [data-count='4'], [data-count='5']) :is(.note, .asked, .source) { font-size: 1.1rem; }
 }
 
 /* A phone on its side: keep the question and its buttons in view. */

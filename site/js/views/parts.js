@@ -77,12 +77,16 @@ export function choiceList({ choices, onPick, answer = null, picked = null }) {
   }));
 }
 
-/** The list at the end of a game: each answer, with where to read about it. */
-export function verseList(questions) {
-  return h('ul.verses', questions.map((question) => h('li',
+/** A question, its answer and where to read about it, in two lines. */
+export function verse(question) {
+  return [
     h('p.verses-q', question.passage ? `“${question.passage.replace('____', '…')}”` : question.q),
-    h('p.verses-a', h('strong', question.a), ' ', sourceLink(question)))));
+    h('p.verses-a', h('strong', question.a), ' ', sourceLink(question)),
+  ];
 }
+
+/** The list at the end of a game. */
+export const verseList = (questions) => h('ul.verses', questions.map((question) => h('li', verse(question))));
 
 export function reportLink(question) {
   const title = `Question ${question.id}: ${question.passage ? question.passage.slice(0, 80) : question.q}`;
@@ -96,4 +100,21 @@ export function segment({ label, options, value, onChange, hint }) {
   return h('fieldset.segment', h('legend', label),
     h('div.segment-row', options.map((option) => h('label', h('input', { type: 'radio', name, value: String(option.value), checked: option.value === value, onchange: () => onChange(option.value) }), h('span', option.name)))),
     hint && h('p.hint', hint));
+}
+
+/** A clock that runs down. end: the time it reaches zero. */
+export function clock(seconds, end) {
+  const text = h('span.timer-text', String(seconds));
+  const node = h('div.timer', { role: 'timer', 'aria-label': 'Time left', style: { '--left': '1' } }, text);
+  const id = setInterval(() => {
+    const left = Math.max(0, end - Date.now());
+    text.textContent = String(Math.ceil(left / 1000));
+    node.style.setProperty('--left', String(left / (seconds * 1000)));
+    if (left <= 0) {
+      clearInterval(id);
+      node.dataset.done = 'yes';
+      text.textContent = 'Time';
+    }
+  }, 100);
+  return { node, stop: () => clearInterval(id) };
 }

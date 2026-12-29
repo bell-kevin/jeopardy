@@ -88,7 +88,7 @@ for (const { name, bigText, ...options } of SIZES) {
       if (!(await boxes.nth(0).isChecked())) await boxes.nth(0).check();
       await press('Give the points');
     }
-    assert.match(await page.locator('h1').textContent(), /wins|share first place|tie/);
+    assert.match(await page.locator('h1').textContent(), /won|share first place|tie/);
     await fits('the final scores');
 
     for (const place of ['questions', 'about']) {
@@ -145,7 +145,7 @@ try {
     }
     throw new Error(`this device still has ${await saved()}, not ${name}`);
   };
-  const whole = () => page.getByRole('button', { name: /^Play (with|in) teams$/ }).waitFor();
+  const whole = () => page.getByRole('button', { name: /^Play (with|in) teams/ }).waitFor();
   await page.goto(`http://localhost:${PORT + 1}/`);
   await until('one');
   await page.reload();

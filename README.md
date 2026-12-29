@@ -8,17 +8,43 @@ A free question game on the Book of Mormon and Church history for one player, a 
 
 ![A question on a gold plate with three rings: Which chief judge was murdered by his own brother, as Nephi had told the people from his garden tower?](docs/pictures/tv-question.png)
 
-## Two ways to play
+## Three ways to play
 
 **With teams.** Two to six teams share one phone, laptop or TV. The team whose turn it is chooses one of three topics and answers out loud. The other teams write their answers down, and score half if they have it right. The last round counts double.
 
 Each team says who is on it: kids, adults, or mixed. Kids get easy questions with choices, and adults start in the middle, so they can all play in the same game.
+
+**On separate phones.** Everyone answers on their own phone at the same time, with questions at their own level. One person starts a game and shares its link, its code or its QR code, and the others join with nothing but a nickname. The phone that runs the game can play too, or a laptop or TV can be the screen that everyone watches. There is nothing to sign up for and nothing to pay. [How it works](#playing-on-separate-phones)
 
 **On your own.** Type an answer or pick from four. Two right answers in a row move you up a level, and a miss moves you down. The questions you miss are saved on your device so that you can go over them later.
 
 | On a phone | The answer, with its verse |
 |---|---|
 | ![A question with a box to type the answer in](docs/pictures/phone-question.png) | ![The answer, the quoted verse and a link to it](docs/pictures/phone-answer.png) |
+
+## Playing on separate phones
+
+1. One person taps **Play on separate phones** and **Start a game**, and says whether this device is their own phone or the screen everyone watches.
+2. The others point their camera at the QR code, open the link, or type the five-letter code. They give a name (or a team's name) and say which questions they want: kids, mixed or adults.
+3. In each round there is one topic, and one question for each level in the game. A round ends when everyone has answered, or when the time is up if you set a limit. Then everyone sees who had what.
+
+![A TV with three questions, one for each level, and the names of the players who have answered](docs/pictures/tv-separate-phones.png)
+
+**Keep the game open on the device that runs it.** It does the work for all the others. Phones that only play can lock or switch apps.
+
+- **If a phone drops out,** it gets back in by itself, with the same place and score, and an answer sent just as the connection died goes out again. A round waits about half a minute for someone who has gone, and then goes on without them.
+- **If the page that runs the game is closed or loaded again,** open the site again on that device and tap "Go back to game." The others find it by themselves.
+- **People can join late.** The code is under **Players** during the game. Up to 20 phones can play.
+- **"Check this device's connection"** says in about ten seconds whether a phone can play from the network it is on.
+
+### How the phones find each other
+
+The game has no server of its own. The device that runs the game keeps the scores, and each phone shows what it sends.
+
+- **Directly, when that works.** [PeerJS](https://peerjs.com/) and its free public server introduce the devices to each other. After that they talk straight to each other over WebRTC, the way video calls do.
+- **Through a backup, when it doesn't,** which is common on mobile data and on some school and church Wi-Fi. Then short messages, locked with a key made from the game's code, go through several public [Nostr](https://github.com/nostr-protocol/nips) message boards, which pass them on without keeping them. It is a little slower, and nobody has to choose it.
+
+Both are free services that other people run, with no promise that they are always up. If a phone can't join, putting it on the same Wi-Fi as the device that runs the game is the first thing to try.
 
 ## The questions
 
@@ -58,9 +84,9 @@ npm start
 
 Then open http://localhost:8080. `npm test` runs the tests.
 
-The site is plain HTML, CSS and JavaScript with no packages. After the first visit it works with no signal. It has no accounts, no ads and no tracking, and everything it remembers stays on your device.
+The site is plain HTML, CSS and JavaScript. It keeps its own copy of the two small libraries that separate phones need, in `site/js/vendor`, and loads them only for that. After the first visit the other two ways to play work with no signal. The site has no accounts, no ads and no tracking, and what it remembers stays on your device.
 
-When `main` changes, GitHub tests the game, plays full games in Chrome, and publishes the `site` folder to GitHub Pages.
+When `main` changes, GitHub tests the game, plays full games in Chrome, some of them between several browsers, and publishes the `site` folder to GitHub Pages.
 
 ## Credits
 
@@ -68,6 +94,7 @@ Kevin Bell made this as a personal project. It isn't an official product of The 
 
 - The 1840 text comes from [BomDB](https://github.com/wordtreefoundation/bomdb).
 - The typefaces are [Marcellus](site/fonts/marcellus-license.txt) and [Atkinson Hyperlegible Next](site/fonts/atkinson-hyperlegible-next-license.txt), both under the SIL Open Font License.
+- Playing on separate phones uses [PeerJS](site/js/vendor/peerjs-license.txt) and [noble-secp256k1](site/js/vendor/secp256k1-license.txt), both under the MIT license. The way phones get back in after a break was worked out in [Ten Thousand](https://github.com/bell-kevin/ten-thousand) and [Connect 4](https://github.com/bell-kevin/connect4game).
 - The code is under the [GNU AGPL, version 3](LICENSE).
 
 --------------------------------------------------------------------------------------------------------------------------
