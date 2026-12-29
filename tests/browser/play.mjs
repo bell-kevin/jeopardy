@@ -1,7 +1,12 @@
-// Plays the real pages in Chrome, at phone, big-text and TV sizes, and then with no network.
+// Plays the real pages in Chrome, at phone, big-text and TV sizes, with a file missing, through
+// an update, and with no network.
 // CI runs it. To run it here: npm install --no-save playwright-core@1.63.0 && node tests/browser/play.mjs
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { QUESTIONS } from '../../site/questions/index.js';
 
@@ -99,6 +104,68 @@ for (const { name, bigText, ...options } of SIZES) {
   }
   await page.context().close();
 }
+
+// A file that doesn't arrive: the page says so, and trying again works.
+try {
+  const page = await (await browser.newContext({ serviceWorkers: 'block' })).newPage();
+  page.setDefaultTimeout(8000);
+  await page.route('**/js/views/teams.js', (route) => route.abort());
+  await page.goto(URL_HERE);
+  await page.getByRole('heading', { name: 'The game didn’t finish loading' }).waitFor();
+  await page.unroute('**/js/views/teams.js');
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await page.getByRole('button', { name: 'Play with teams' }).waitFor();
+  console.log('ok   a file that does not arrive');
+} catch (error) {
+  failed = true;
+  console.error(`FAIL a file that does not arrive: ${error.message}`);
+}
+
+// A new version goes out while a game is saved on the device.
+let second;
+try {
+  const folder = mkdtempSync(join(tmpdir(), 'site-'));
+  cpSync(fileURLToPath(new URL('../../site/', import.meta.url)), folder, { recursive: true });
+  const change = (file, from, to) => {
+    const text = readFileSync(join(folder, file), 'utf8');
+    assert.ok(text.includes(from), `${file} has no ${from}`);
+    writeFileSync(join(folder, file), text.replace(from, to));
+  };
+  change('sw.js', "VERSION = 'dev'", "VERSION = 'one'");
+  second = spawn(process.execPath, ['scripts/serve.mjs', folder], { env: { ...process.env, PORT: String(PORT + 1) }, stdio: ['ignore', 'pipe', 'inherit'] });
+  await new Promise((resolve) => second.stdout.once('data', resolve));
+  const page = await (await browser.newContext()).newPage();
+  page.setDefaultTimeout(8000);
+  const saved = () => page.evaluate(() => caches.keys().then((names) => names.join(' ')));
+  const until = async (name, between) => {
+    for (let tries = 0; tries < 40; tries++) {
+      if (await saved() === `search-diligently-${name}`) return;
+      await page.waitForTimeout(250);
+      if (between && tries % 8 === 7) await between();
+    }
+    throw new Error(`this device still has ${await saved()}, not ${name}`);
+  };
+  const whole = () => page.getByRole('button', { name: /^Play (with|in) teams$/ }).waitFor();
+  await page.goto(`http://localhost:${PORT + 1}/`);
+  await until('one');
+  await page.reload();
+  await page.getByRole('button', { name: 'Play on your own' }).click();
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.locator('.playing .question').waitFor();
+
+  change('sw.js', "VERSION = 'one'", "VERSION = 'two'");
+  change('js/views/home.js', "'Play with teams'", "'Play in teams'");
+  await page.goto(`http://localhost:${PORT + 1}/#/`);
+  await until('two', async () => { await page.reload(); await whole(); });
+  await page.reload();
+  await page.getByRole('button', { name: 'Play in teams' }).waitFor();
+  await page.getByRole('button', { name: 'Go on with your own game' }).waitFor();
+  console.log('ok   an update');
+} catch (error) {
+  failed = true;
+  console.error(`FAIL an update: ${error.message}`);
+}
+if (second) second.kill();
 
 // With no network at all, after one visit.
 try {

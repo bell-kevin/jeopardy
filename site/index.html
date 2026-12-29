@@ -19,6 +19,18 @@
   <link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // If one of the game's files doesn't arrive, say so and offer another try, not a blank page.
+    addEventListener('error', function (event) {
+      var app = document.getElementById('app');
+      if (event.target.tagName && event.target.tagName !== 'SCRIPT' || !app || app.querySelector('main')) return;
+      app.innerHTML = '<main class="screen"><h1>The game didn’t finish loading</h1><p class="lead">Check your signal, then try again.</p><div class="actions"><button class="primary big" type="button">Try again</button></div></main>';
+      app.querySelector('button').onclick = function () {
+        var files = performance.getEntriesByType('resource').map(function (one) { return fetch(one.name, { cache: 'reload' }).catch(function () {}); });
+        Promise.all(files).then(function () { location.reload(); });
+      };
+    }, true);
+  </script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
