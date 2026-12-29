@@ -1,0 +1,57 @@
+# Tests the game, and publishes it to GitHub Pages when main changes.
+#
+# One-time setup in the repository: Settings -> Pages -> Build and deployment ->
+# Source: "GitHub Actions". There is no build step: the site folder is the website.
+name: Test and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Lets you publish the current main again from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check the questions and the rules
+        run: npm test
+      - name: Play full games in Chrome
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.63.0
+          node tests/browser/play.mjs
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    # Never publish two versions at once. The last push to main ends up live.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Stamp this version, so that phones fetch the new files
+        run: sed -i "s/const VERSION = 'dev'/const VERSION = '${GITHUB_SHA::12}'/" site/sw.js && grep -q "${GITHUB_SHA::12}" site/sw.js
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
