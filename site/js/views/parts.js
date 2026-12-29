@@ -4,7 +4,7 @@ import { chapterOf, linkFor } from '../refs.js';
 import { TOPICS } from '../../questions/index.js';
 
 export const NAME = 'Search Diligently';
-export const REPO = 'https://github.com/bell-kevin/jeopardy';
+export const REPO = 'https://github.com/bell-kevin/search-diligently';
 
 export const topicOf = (question) => TOPICS.find((topic) => topic.id === question.topic);
 

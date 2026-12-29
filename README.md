@@ -4,7 +4,7 @@
 
 A free Book of Mormon question game for one player, a family or a class. Every answer comes with its verse.
 
-**Play it: https://bell-kevin.github.io/jeopardy/**
+**Play it: https://bell-kevin.github.io/search-diligently/**
 
 ![A question on a gold plate with three rings: Which chief judge was murdered by his own brother, as Nephi had told the people from his garden tower?](docs/pictures/tv-question.png)
 
