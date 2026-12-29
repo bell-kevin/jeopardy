@@ -201,6 +201,7 @@ const GAMES = {
     // Everyone finds the way back, and someone new comes in.
     const dan = await device(world, 'Dan', PHONE);
     await dan.page.goto(`${HERE}?join=${world.code}`);
+    await dan.page.locator('h1', { hasText: 'Join game' }).waitFor();
     await dan.page.locator('main input[type=text]').fill('Dan');
     await dan.press('Join');
     await dan.see('You get your first question in the next round.');
@@ -251,6 +252,7 @@ const GAMES = {
     await bo.see('A code has 5 letters and numbers.');
     await bo.page.locator('.code-input').fill(world.code === 'QQQQQ' ? 'WWWWW' : 'QQQQQ');
     await bo.press('Join');
+    await bo.page.locator('h1', { hasText: 'Join game' }).waitFor();
     await bo.page.locator('main input[type=text]').fill('Bo');
     await bo.press('Join');
     await bo.see('It isn’t answering. Check the code');
