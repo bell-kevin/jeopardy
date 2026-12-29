@@ -2,7 +2,7 @@ import { h, icon, listOf } from '../dom.js';
 import { QUESTIONS, TOPICS } from '../../questions/index.js';
 import { isLastRound, standings, worth } from '../game.js';
 import { LEVEL_NAMES } from '../pick.js';
-import { answerBlock, choiceList, fullScreenButton, plate, questionText, topBar, topicOf, verseList, whereToLook } from './parts.js';
+import { answerBlock, choiceList, clock as timer, fullScreenButton, plate, questionText, topBar, topicOf, verseList, whereToLook } from './parts.js';
 
 const byId = (id) => QUESTIONS.find((question) => question.id === id);
 
@@ -14,22 +14,6 @@ function scoreboard(game, act) {
 
 function roundName(game) {
   return isLastRound(game) ? 'Last round, double points' : `Round ${game.round} of ${game.settings.rounds}`;
-}
-
-function timer(seconds, end) {
-  const text = h('span.timer-text', String(seconds));
-  const node = h('div.timer', { role: 'timer', 'aria-label': 'Time left', style: { '--left': '1' } }, text);
-  const id = setInterval(() => {
-    const left = Math.max(0, end - Date.now());
-    text.textContent = String(Math.ceil(left / 1000));
-    node.style.setProperty('--left', String(left / (seconds * 1000)));
-    if (left <= 0) {
-      clearInterval(id);
-      node.dataset.done = 'yes';
-      text.textContent = 'Time';
-    }
-  }, 100);
-  return { node, stop: () => clearInterval(id) };
 }
 
 export function teamsView({ game, act, go }) {
@@ -104,7 +88,7 @@ function teamsEnd({ game, act, go }) {
   const asked = game.log.map((one) => ({ ...one, question: byId(one.id) }));
   const missed = asked.filter((one) => !one.right.includes(one.team)).map((one) => one.question);
   const known = asked.filter((one) => one.right.includes(one.team)).map((one) => one.question);
-  const headline = winners.length === places.length ? 'It’s a tie' : winners.length > 1 ? `${listOf(winners.map((team) => team.name))} share first place` : `${winners[0].name} wins`;
+  const headline = winners.length === places.length ? 'It’s a tie' : winners.length > 1 ? `${listOf(winners.map((team) => team.name))} share first place` : `${winners[0].name} won`;
   return {
     title: headline,
     node: h('div.screen.wide', topBar({ onBack: () => go('home') }), h('main.end.team-end',

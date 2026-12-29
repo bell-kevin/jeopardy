@@ -16,7 +16,7 @@ export function savedScope() {
 }
 
 /** Topics and books, folded away until someone wants them. */
-function scopePicker(scope, onChange) {
+export function scopePicker(scope, onChange) {
   const summary = h('span.scope-now');
   const update = () => {
     const pool = poolFor(QUESTIONS, scope);

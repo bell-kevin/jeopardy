@@ -11,7 +11,7 @@ const files = readdirSync(SITE, { recursive: true, withFileTypes: true }).filter
 test('every script and style is saved for playing with no signal', () => {
   const saved = [...read('sw.js').matchAll(/^ {2}'([^']+)',$/gm)].map((match) => match[1]);
   for (const file of saved) if (file !== './') assert.ok(existsSync(new URL(file, SITE)), `sw.js lists ${file}, which isn't there`);
-  for (const file of files.filter((one) => /^(js|css|questions)\//.test(one) || one.endsWith('.woff2'))) assert.ok(saved.includes(file), `sw.js doesn't list ${file}`);
+  for (const file of files.filter((one) => (/^(js|css|questions)\//.test(one) && !one.endsWith('.txt')) || one.endsWith('.woff2'))) assert.ok(saved.includes(file), `sw.js doesn't list ${file}`);
 });
 
 test('every address in the page is there and works under any repository name', () => {

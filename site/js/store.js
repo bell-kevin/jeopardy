@@ -1,6 +1,8 @@
 // What the game remembers, on this device only. If the browser refuses, it plays on without it.
 
 const KEY = 'search-diligently';
+/** A game on separate devices is kept apart, since it's saved every few seconds. */
+export const TOGETHER = `${KEY}-together`;
 let memory = null;
 
 function load() {
@@ -27,7 +29,7 @@ export function set(name, value) {
 
 export function forgetAll() {
   memory = {};
-  try { localStorage.removeItem(KEY); } catch { /* same as above */ }
+  try { localStorage.removeItem(KEY); localStorage.removeItem(TOGETHER); } catch { /* same as above */ }
 }
 
 /** Counts how often a question has been shown, so that new ones come first. */

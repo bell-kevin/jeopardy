@@ -1,6 +1,7 @@
 import { h, plural } from '../dom.js';
 import { QUESTIONS } from '../../questions/index.js';
 import * as store from '../store.js';
+import { waitingGame } from '../online/together.js';
 import { NAME, REPO, answerBlock, plate, questionText } from './parts.js';
 
 const SAMPLES = ['t02', 'n04', 't20', 's11', 'l16', 'p23'];
@@ -33,7 +34,9 @@ export function homeView({ go }) {
   const missed = store.get('missed', []);
   const teams = store.get('teams');
   const solo = store.get('solo');
+  const together = waitingGame();
   const saved = [
+    together && h('button.saved', { type: 'button', onclick: () => go('together') }, h('strong', `Go back to game ${together.code}`), h('span', together.role === 'host' ? 'On separate phones. This device runs it' : 'On separate phones')),
     teams && h('button.saved', { type: 'button', onclick: () => go('teams') }, h('strong', 'Go on with your team game'), h('span', `Round ${teams.round} of ${teams.settings.rounds}: ${teams.teams.map((team) => team.name).join(', ')}`)),
     solo && h('button.saved', { type: 'button', onclick: () => go('solo') }, h('strong', 'Go on with your own game'), h('span', `Question ${Math.min(solo.asked.length + 1, solo.total)} of ${solo.total}`)),
     missed.length > 0 && h('button.saved', { type: 'button', onclick: () => go('review') }, h('strong', 'Go over what you missed'), h('span', `${plural(missed.length, 'question')} waiting`)),
@@ -47,7 +50,8 @@ export function homeView({ go }) {
           h('h1.wordmark', { tabindex: '-1' }, 'Search ', h('br'), 'Diligently'),
           h('p.lead', 'A free question game on the Book of Mormon and Church history for one player, a family or a class. Every answer comes with its source.'),
           h('div.hero-actions',
-            h('button.primary.big', { type: 'button', onclick: () => go('teams-setup') }, 'Play with teams'),
+            h('button.primary.big', { type: 'button', onclick: () => go('teams-setup') }, h('span', 'Play with teams', h('small', 'Everyone at one screen'))),
+            h('button.primary.big', { type: 'button', onclick: () => go('phones') }, h('span', 'Play on separate phones', h('small', 'Everyone answers at once'))),
             h('button.secondary.big', { type: 'button', onclick: () => go('solo-setup') }, 'Play on your own')),
           saved.length > 0 && h('div.saved-list', saved)),
         sample()),

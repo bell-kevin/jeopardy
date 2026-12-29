@@ -20,6 +20,7 @@ export function aboutView({ go }) {
       h('p', 'The Places questions use only what the text says. Where the events happened in today’s world isn’t in the text, and ', out('https://www.churchofjesuschrist.org/study/manual/gospel-topics/book-of-mormon-geography?lang=eng', 'the Church doesn’t take a position on it'), '. The Heartland model is one theory, so it has a topic of its own that you have to turn on.'),
       h('h2', 'Your privacy'),
       h('p', 'There are no accounts, no ads and no tracking. Your level, your missed questions and a game in progress are saved on this device only.'),
+      h('p', 'When you play on separate phones, a free public service called ', out('https://peerjs.com/', 'PeerJS'), ' introduces the devices to each other, and then they talk directly. Where a network doesn’t allow that, short locked messages go through public message boards, which pass them on without keeping them. The names and scores stay on the devices in the game. A game that is left open is forgotten after three hours, and each phone remembers only its own name for next time.'),
       forget,
       h('h2', 'Who made it'),
       h('p', 'Kevin Bell made it as a personal project. It isn’t an official product of The Church of Jesus Christ of Latter-day Saints, and the Church hasn’t reviewed it.'),

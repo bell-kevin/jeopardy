@@ -38,6 +38,8 @@ const ICONS = {
   book: 'M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13',
   full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
   plus: 'M12 5v14M5 12h14',
+  share: 'M12 15V4M8 7.5L12 4l4 3.5M6 12H5v8h14v-8h-1',
+  copy: 'M9 9h10v11H9zM15 9V5H5v11h4',
   out: 'M14 5h5v5M19 5l-8 8M10 6H5v13h13v-5',
 };
 
