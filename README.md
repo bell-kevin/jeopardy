@@ -2,7 +2,7 @@
 
 # Search Diligently
 
-A free Book of Mormon question game for one player, a family or a class. Every answer comes with its verse.
+A free question game on the Book of Mormon and Church history for one player, a family or a class. Every answer comes with its source.
 
 **Play it: https://bell-kevin.github.io/search-diligently/**
 
@@ -22,7 +22,7 @@ Each team says who is on it: kids, adults, or mixed. Kids get easy questions wit
 
 ## The questions
 
-There are 309, in nine topics and at five levels. You can choose the topics, and choose the books, so a class can stay with the part it is studying.
+There are 309: 259 on the Book of Mormon, 40 on Church history and 10 on the Heartland model. They come in nine topics and at five levels. You can choose the topics, and choose the books, so a class can stay with the part it is studying.
 
 - **Every answer has a source.** For the Book of Mormon, that is a verse. For Church history, it is the Doctrine and Covenants or a page on the Church's own site.
 - **The quotes are checked by a test.** They come from the 1840 edition, which is in the public domain, and the tests make sure that each one is in the verse it names. Links open today's edition on the Church's site.

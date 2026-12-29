@@ -79,7 +79,7 @@ function soloEnd({ game, act, go }) {
   const right = game.asked.filter((one) => one.right).length;
   const missed = game.asked.filter((one) => !one.right).map((one) => byId(one.id));
   const share = right / (game.asked.length || 1);
-  const line = share === 1 ? 'Every one of them. Well done.' : share >= 0.7 ? 'That was a strong game.' : share >= 0.4 ? 'A good start, with some verses worth reading.' : 'Now you know where to read next.';
+  const line = share === 1 ? 'Every one of them. Well done.' : share >= 0.7 ? 'That was a strong game.' : share >= 0.4 ? 'A good start, with something to read next.' : 'Now you know where to read next.';
   const again = h('button.primary.big', { type: 'button', onclick: act.again }, game.settings.review ? 'Go over what is left' : 'Play again');
   return {
     title: `${right} of ${game.asked.length}`,
@@ -89,7 +89,7 @@ function soloEnd({ game, act, go }) {
       !game.settings.review && h('p.level-now', 'You are now at the level ', h('strong', LEVEL_NAMES[game.level]), '.'),
       h('div.actions', (!game.settings.review || missed.length > 0) && again,
         game.settings.review ? h('button.secondary.big', { type: 'button', onclick: () => go('home') }, 'Done') : h('button.secondary.big', { type: 'button', onclick: () => go('solo-setup') }, 'Change the settings')),
-      missed.length > 0 && h('section', h('h2', plural(missed.length, 'verse to read', 'verses to read')), verseList(missed),
+      missed.length > 0 && h('section', h('h2', plural(missed.length, 'answer to read about', 'answers to read about')), verseList(missed),
         h('p.hint', 'These are saved on this device under “Go over what you missed.” One leaves the list when you get it right.')))),
   };
 }

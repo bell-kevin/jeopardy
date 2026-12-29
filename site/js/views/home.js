@@ -45,7 +45,7 @@ export function homeView({ go }) {
       h('main',
         h('div.hero', h('div.hero-text',
           h('h1.wordmark', { tabindex: '-1' }, 'Search ', h('br'), 'Diligently'),
-          h('p.lead', 'A Book of Mormon question game for one player, a family or a class. Every answer comes with its verse.'),
+          h('p.lead', 'A free question game on the Book of Mormon and Church history for one player, a family or a class. Every answer comes with its source.'),
           h('div.hero-actions',
             h('button.primary.big', { type: 'button', onclick: () => go('teams-setup') }, 'Play with teams'),
             h('button.secondary.big', { type: 'button', onclick: () => go('solo-setup') }, 'Play on your own')),
@@ -54,7 +54,7 @@ export function homeView({ go }) {
         h('div.points',
         h('div', h('h2', 'Kids and adults in the same game'), h('p', 'Each team gets questions at its own level. They get harder after two right answers and easier after a miss.')),
         h('div', h('h2', 'Answer in your own words'), h('p', '“Moroni” counts for Captain Moroni, “2nd Nephi” counts for 2 Nephi, and small spelling slips are fine.')),
-        h('div', h('h2', 'Then read it for yourself'), h('p', 'Each answer shows the words that prove it and links to the verse. The ones you miss are saved so you can go over them.')))),
+        h('div', h('h2', 'Then read it for yourself'), h('p', 'Each answer links to its verse, or to a page on the Church’s site. The ones you miss are saved so you can go over them.')))),
       footer(go)),
   };
 }
